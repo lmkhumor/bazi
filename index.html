@@ -665,6 +665,19 @@ h1{font-size:1.8rem}
 </style>
 <style>
 .deep{margin:22px 0;border-top:1px solid #a788564d;padding:18px 0 0;line-height:1.85}.deep h3{font-size:19px;margin:0 0 10px}.deep h4{font-size:16px;margin:17px 0 4px;color:#89592c}.deep p{font-size:15px;line-height:1.95;margin:0 0 12px;max-width:54em}.deep button{width:100%;display:grid;grid-template-columns:1fr 1.35fr 2.4fr;text-align:left;padding:13px 10px;border:0;border-top:1px solid #99876833;gap:6px;background:transparent;font:inherit;font-size:14px;color:inherit;white-space:normal;height:auto}.deep button:hover,.deep button[aria-pressed=true]{background:#47887617;color:#225c50}@media(max-width:760px){.deep button{grid-template-columns:1fr 1fr}.deep button span:last-child{grid-column:1/-1}}
+</style><style>
+.sjread{padding:clamp(18px,4vw,46px);margin:0 0 20px}
+.sjread>div,.sjread>small,.sjread>h3{display:block;max-width:790px;margin-inline:auto}
+.sjread h3,.sjyear h4{font-family:Georgia,"Songti SC",serif;line-height:1.55;font-size:20px;margin-block:12px 6px}
+.sjread .sjfirst h3{font-size:clamp(23px,4vw,31px);color:#225d52}
+.sjread p,.sjyear p{font-size:16px;line-height:1.95;margin:9px 0;color:#344640}
+.sjread small,.sjyear small{color:#68736d;line-height:1.75;font-size:13px}
+.sjpara,.sjread>h3{border-top:1px solid #dfdfd5;padding-top:14px;margin-top:24px}
+.sjdate{padding:4px 16px;background:#f7f6ef;margin-block:8px;border-radius:10px}
+.sjdate h3{color:#845f33;font-size:17px}
+.sjyear{background:#f6f8f5;padding:12px 18px;margin-block:15px;border-radius:12px;break-inside:avoid}
+.sjyear h4{margin-top:3px;font-size:18px}.sjyear p:first-of-type{color:#216452}.sjyear p:last-child{color:#904b36}
+.sjyear button{float:right;margin-left:8px}
 </style></head>
 <body>
 <header>
@@ -10345,9 +10358,87 @@ function linkGroup(list,limit=4){
  if(!list.length)return '';
  return `<div class="links">${list.slice(0,limit).map((q,i)=>`<details><summary>${q.label} <span>${q.where}</span>${icon('down')}</summary><p>${R.relationText(q)}</p></details>`).join('')}</div>`;
 }
+function consult(b){
+ const [n,m,d,h]=b.columns,x=b.dm,z=d[1],g=t=>B.ss(x,t),main=t=>g(B.hide(t)[0]),gods=[n,m,h].map(p=>g(p[0])),roots=b.columns.map(p=>p[1]),strong=roots.some(t=>B.hide(t).includes(x)),peer=gods.some(t=>/比肩|劫财/.test(t)),official=gods.includes('正官'),kill=gods.includes('七杀'),both=official&&kill,ink=gods.some(t=>/印/.test(t)),cash=gods.some(t=>/财/.test(t)),out=gods.some(t=>/食神|伤官/.test(t)),fire=[...'寅午戌'].every(t=>roots.includes(t)),dry=!b.columns.some(p=>[p[0],...B.hide(p[1])].some(t=>B.wx(t)==='水')),yr=B.current().y;
+ const image={
+  甲:'一棵向上长的树。你最关心的是，今天做的事，明年能否长成自己的本事。',乙:'一根会寻找支点的藤。你往往先看谁能把事推下去，再决定从哪儿开口。',丙:'日光。你一看明白方向，就想让身边的人也知道下一步怎么走。',丁:'灯火。你容易记住别人没注意的细节，尤其是谁在什么地方卡住了。',戊:'山。别人临时改主意时，你先盘算已经答应的事还有多少能兑现。',己:'田地。人手、时间都不够的时候，你擅长把零散条件凑成一个能用的方案。',庚:'一块待锻的金属。遇到久议不决的事，你很想直接问，今天到底谁拍板？',辛:'精细的金器。你能看到成品和精品之间还差的那一步，也很在意别人能否看见。',壬:'江水。你习惯先看全局，一条路堵了，很快就去找第二个入口。',癸:'细雨。你习惯先听，等几处细节对上了，才说出自己的判断。'
+ };
+ const lead=x==='甲'&&dry&&fire?'像一棵长在火旺之地的树，根扎得住，枝叶也旺，偏偏少了雨水。你能一直往前赶，最容易忘的却是给自己留出恢复的时间。':image[x];
+ const voice=both?'你愿意接受高标准，但要知道标准是谁定的、凭什么这么定。老板要求高，你可能反倒来劲。真正让你憋气的，是已经按约定交了成绩，临到评价又换一套说法。':kill?'遇上棘手的事，你往往先接再想。别人觉得你胆大，其实你更怕事情一直悬着。碰到催得急的负责人，容易把对方的期限当成自己的承诺。':official?'你在意一件事有没有公认的标准。遇到临时改规则的上级，你表面可能照做，心里却已经重新评估这个人值不值得跟。':out?'同样一件事做第三遍，你已经在想有没有更好的办法。有人还在讲背景，你就开始提解法，容易让对方觉得你没听完。':cash?'你谈事情会很快想到成本和回报。身边的人找你商量，常常本来只想听一句安慰，最后却拿走一张行动清单。':ink?'你喜欢先弄清来龙去脉。碰到不熟的题目，你能一口气读很多资料，但也可能为了再确认一个细节，错过最早试一试的机会。':'你最能接受的是把目标交给你，过程让你安排。有人每一步都追问，你容易把关心听成不信任。';
+ const job=both?'优先看计算机软件、通信网络、金融科技。具体到岗位，可以做系统架构、数据分析、风控模型或技术产品。它们有一个共同点，做得好不好能拿指标验证，遇到争议也有专业标准可以据理力争。':kill?'适合有明确胜负标准的岗位，例如业务运营、供应链调度、工程交付、现场项目经理。面试时问清楚，交付延期时你有没有调人和改排期的权力。':official?'可以看银行审计、合规、质量管理、工程标准与公共管理。你容易在别人都嫌麻烦的环节做出信誉，特别是把模糊规则变成可执行的流程。':ink?'研究、教育培训、用户研究和行业咨询值得先试。挑一项别人要反复请教你的专业问题，能否讲清楚它，常常比单纯积累资料更能拉开差距。':out?'产品策划、设计、内容创作、研发原型都值得尝试。找能让你从想法一直做到用户反馈的岗位，长期只执行别人定好的方案会比较闷。':cash?'优先看销售、采购、商业分析、电商经营。适合管一笔具体的预算或一条产品线，能直接看到自己做的决定如何影响利润。':'可以先试项目统筹、渠道协作、工程实施或独立专业服务。适合独立负责一块成果，再与他人拼成完整产品。';
+ const basis=[n,m,h].map((p,i)=>'年月时'[i]+'干'+p[0]+'为'+gods[i]).join('，')+'。';
+ const rows=[
+ [x+B.wx(x)+'日主 · '+(both?'好胜，也在意公道':kill?'难题面前，容易接得太快':official?'先看规则，再看人':out?'脑子比流程走得快':cash?'对投入和回报很敏感':ink?'先想透，再动手':'自己拿主意才踏实'),lead,voice],
+ [strong&&peer?'能自己扛，也容易暗地里比较':strong?'心里有杆秤':'环境对你的影响很大',strong&&peer?'身边有同样优秀的人，你嘴上未必争，回去却会重新盘一遍自己差在哪里。即使已经拿到认可，安心的时间也可能很短。最值得留意的是，你想要的究竟是更高的位置，还是将来能自己决定做什么？':strong?'别人反对时，你会先听理由。要是对方只搬出资历，你往往更想自己验证一次。好处是有主见，难处是明明需要帮忙，开口时已经很累了。':'换一个肯教、肯授权的负责人，你的发挥可能差很多。回想做得最好的一次，看看是有人提前讲清目标，还是中途帮你挡掉了干扰。',basis+(fire?'地支见寅午戌，按三合火来看。':'')+(dry?'四柱连藏干也不见水。':'')],
+ ['工作 · 靠什么出头',job,fire&&x==='甲'?'寅午戌齐，木生火，讲究把自己会的东西交出去。你若想带人，先试一件事，交给新人一块过去只有你能做的工作，看看你不在场时他能不能独立做完。':peer?'同辈可以帮你打开局面。最好各自负责一项能独立验收的成果，免得合作越久，越说不清谁做了什么。':'选下一份工作时，先问清楚一年后能留下什么作品、客户或资格。'],
+ ['读书与家底 · 这两处只作试断',ink||official?'若按当代升学路径试断，我会先猜本科或以上，'+(ink?'读研或长期进修的意愿也可能较强。印星透干，传统上重师承与系统学习。':'更像靠考试、专业训练或资格门槛一步步上来。正官透干给了这条线索，但单凭它还不足以断研究生。'):'更值得回看有没有靠实习、比赛或作品找到方向。单凭这组干支，我不会押具体学历。',/财/.test(main(n[1]))?'年支本气落财，家境先猜日常有一定托底，家里重视住房、教育这些实在投入。能否支持一次长期求学，比猜父母有多少资产更容易核对。':/印/.test(main(n[1]))?'年支本气见印，先猜家里有人愿意花时间管学习，可能比直接给钱更明显。':'早年的家庭条件很难定高低。可以回看第一次择校或找工作时，家人提供的是方向、人脉，还是主要靠你自己。'],
+ ['财路 · 钱从哪里来，又往哪里去',fire&&x==='甲'?'木生火、火生土，盘里有靠专业成果换收入的路子。谈待遇时，把你解决过的难题折成收入、成本或效率，比罗列忙了多少项目更有用。':cash?'财星透在天干，适合把回报谈在前面，尤其是提成、分红和项目结算。留心成交额很大、实际到账很少的合作。':'先靠可重复交付的手艺建立收入。熟客续单、职位津贴或长期服务费，往往比一次性的热闹更值得经营。',peer?'比劫透干，最值得留心人情账。可能收入长了，朋友邀约、替人垫付、共同出资也跟着多。熟人创业可以先合作一单，别只凭交情就合股，尤其要提前写下亏损谁担、想退怎么退。':'容易漏算的是时间成本。第一次合作就约定修改次数、付款节点和终止条件，免得收了一份钱却做了三份工作。'],
+ ['去留 · 什么机会值得搬家',fire?'按火取南方，可以把南方城市列入候选。'+(dry?'但原局已经偏燥，单靠五行也推不出越往南越好。':'')+'若当地已有合作多年的伙伴和成熟行业，先在原地争取更大的职责。':B.wx(m[1])+'当令，按传统方位取象可先看'+({木:'东方',火:'南方',水:'北方',金:'西方',土:'中部'})[B.wx(m[1])]+'。方位只作文化联想，真正值得迁移的是当地有更好的平台、导师或客户。','异地机会若只换了职称，没说清团队、预算和决定权，先把这些问题问完。']
+ ];
+ return rows
+}
+function milestones(b,k){
+ const target=b.columns[k][1],match=k===2?(b.a.sex?/财/:/正官|七杀/):(b.a.sex?/正官|七杀/:/食神|伤官/);
+ const list=[];
+ for(let age=22;age<=42;age++){
+ const y=b.a.year+age,p=B.gz(y-4),t=p[1],l=b.luck.find(a=>a.begin<=Date.UTC(y,6,1)&&a.end>Date.UTC(y,6,1)),why=[];
+ let score=0;
+ if((B.Z.indexOf(t)+B.Z.indexOf(target))%12===1){score+=4;why.push(t+'与'+target+'六合')}
+ if(t===target){score+=3;why.push(t+'与'+(k===2?'日':'时')+'支重叠')}
+ if(match.test(B.ss(b.dm,p[0]))){score+=3;why.push(p[0]+B.ss(b.dm,p[0])+'透出')}
+ if(match.test(B.ss(b.dm,B.hide(t)[0]))){score+=2;why.push(t+'中主气为'+B.ss(b.dm,B.hide(t)[0]))}
+ if(l?.gz&&match.test(B.ss(b.dm,l.gz[0]))){score++;why.push(l.gz+'运见'+B.ss(b.dm,l.gz[0]))}
+ if(score>=3)list.push({y,p,why,score});
+ }
+ const top=list.sort((a,b)=>b.score-a.score||a.y-b.y).slice(0,3);return top.sort((a,b)=>a.y-b.y).map(a=>[a.y+' '+a.p,a.why.join('，')+'。'+(k===2?(a.why[0].includes('合')?'相处稳定的两个人，适合谈婚期、见家长或确定共同住处。':'可回看关系是否确定、登记或开始共同安排大笔支出。已婚则看家庭分工。'):(a.why[0].includes('支')||a.why[0].includes('合')?'更关注家里添人、照护安排或因孩子调整工作时间。':'可回看是否开始讨论养育计划、安排托育或承担更多晚辈事务。'))])
+}
+function outlook(b,y,l){
+ const p=B.gz(y-4),s=B.ss(b.dm,p[0]),[n,m,d,h]=b.columns,turn=l.i>1&&b.turns[l.i-1]===y,hit=t=>Math.abs(B.Z.indexOf(t)-B.Z.indexOf(p[1]))===6;
+ let [title,plus,minus]=({
+  伤官:['把不同意见变成成绩','适合拿出新方案，尤其是老办法反复出错、大家又不愿先开口的事。先做一次小范围验证。','在会上把方案的问题说成某个人的能力问题，容易让原本支持你的人也退回去。'],
+  食神:['作品有机会被更多人看到','把成熟做法做成课程、工具或可复用的产品，争取一次公开展示。','不断替别人补细节，自己的主业反而赶不上交付。'],
+  正官:['争取正式任命','适合谈转正、职级或长期职责，提前请负责人明确评审条件。','考核口径中途调整，年底才发现自己忙的事不计入评价。'],
+  七杀:['临时接手难题','关键岗位空缺或项目陷入僵局时，有机会临时主持工作。','接手前任留下的进度承诺，先核对实际人手和剩下的时间。'],
+  正财:['把长期贡献换成稳定回报','可以谈固定待遇、续约或长期客户，要求把兑现时间写清。','住房、家庭和固定支出一起增加，收入涨了却没多留下钱。'],
+  偏财:['新业务或额外收入','有机会接触新的客户、奖金项目或跨部门资源，适合争取一块完整业务。','熟人介绍的项目只谈收益，没人肯说最差结果由谁承担。'],
+  比肩:['同辈牵线','旧同事可能带来合作机会，适合共同争取一个人拿不下的项目。','两个人做同一件事，却只有一个汇报名额，提前谈好分工。'],
+  劫财:['借团队扩展影响','联合不同专长的人做试点，适合从个人交付转向协调分工。','分成、垫资与退出容易起争议，不要替合伙人作口头担保。'],
+  正印:['遇到愿意教你的人','适合争取导师推荐、深造名额或内部培养机会。','花大量时间准备，却迟迟没有报名或拿作品接受评价。'],
+  偏印:['专业转向出现入口','冷门技能可能遇到真正需要它的客户，先做一个小样。','同时尝试太多方向，年底拿不出一件完整成果。']
+ })[s];
+ if(s==='伤官'&&[n,m,h].some(q=>B.ss(b.dm,q[0])==='正官')){
+ title='方案容易出彩，话也容易说重';minus='尤其留意跟直属上级的分歧。若会上临时改目标，哪怕心里很不满，也先问“原来那两项，哪一项往后排？”把反对意见留到会后，带着两套方案单独谈。'}
+ if(turn&&/比肩|劫财|正官|七杀/.test(B.ss(b.dm,l.gz[0]))){
+ title='换运后，留意从做事到带人的机会';plus='若出现团队重组、负责人调动，值得主动争取带小组或独立负责一条业务。先拿一个可拆分的项目，试着让别人交付、由你验收，再谈正式任命。';minus='最怕只加责任，不给人手。答应前确认谁向你汇报、谁定优先级、何时评估职级或待遇。'}
+ if(hit(d[1]))minus+=' 日支逢冲，岗位或城市若有变动，别等答应了再和伴侣商量。';
+ if(hit(m[1]))minus+=' 月支逢冲，换领导或调整分工时，重新确认目标。';
+ if(y-b.a.year>=18&&hit(m[1])&&hit(d[1]))minus+=' 两处同时变动时，先排好家庭与工作的先后。';
+ const why=p[0]+'为'+s+(s==='伤官'&&[n,m,h].some(q=>B.ss(b.dm,q[0])==='正官' )?'，原局正官透干':'')+(l.gz?' · '+l.gz+'运（'+B.ss(b.dm,l.gz[0])+'）':' · 起运前')+(turn?' · '+B.n2date(l.begin).slice(0,10)+' 交运':'')+(hit(d[1])?' · '+p[1]+'冲日支'+d[1]:'');
+ if(y-b.a.year<18){title='成长与学习';plus=/印|官/.test(s)?'留意老师鼓励、换学习方式或进入新班级的机会。':'不妨让孩子自己挑一项兴趣，试着完成一件小作品。';minus='少用同伴的进度评价孩子。观察作息、情绪和兴趣有没有明显变化。'}
+ return [y+' '+p+'　'+title,why,'吉 · '+plus,'慎 · '+minus]
+}
+function nearYears(b){
+ let start=Math.min(b.max-4,Math.max(b.a.year,B.current().y));
+ return Array.from({length:5},(_,i)=>{let y=start+i,l=b.luck.filter(q=>q.begin<Date.UTC(y+1,0,1)).at(-1);return outlook(b,y,l)})
+}
+function echoYears(b,k){
+ const years=Array.from({length:21},(_,j)=>b.a.year+j+22).filter(y=>B.gz(y-4)[1]===b.columns[k][1]);
+ return [(k===2?'夫妻宫':'子女宫')+'同支年 · 另列核对',years.map(y=>y+' '+B.gz(y-4)).join('、')+'。每十二年重复一次，可能与上面重合，单凭这一条不能判断事件。']
+}
+function chapter(b){
+ return [...consult(b),['婚恋 · 哪几年容易谈到婚嫁','看日支与配偶星，已婚者可对照安家、共同置业等决定。'],...milestones(b,2),echoYears(b,2),['子女 · 哪几年家庭重心容易变化','看时支，按男命官杀、女命食伤取象。只作家庭事件回顾，不推断生育能力或受孕时间。'],...milestones(b,3),echoYears(b,3)]
+}
+function annualCard(row){
+ return '<div class="sjyear"><h4>'+row[0]+'</h4><small>'+row[1]+'</small><p>'+row[2]+'</p><p>'+row[3]+'</p></div>'
+}
+function longread(b){
+ const parts=chapter(b);
+ return '<article class="paper sjread"><small>时鉴　/　命书 · 民俗推演，非事实预测　　'+b.columns.join('　')+'</small>'+parts.map(([head,...body],i)=>'<div class="'+(i===0?'sjfirst':/^\\d{4} /.test(head)?'sjdate':'sjpara')+'"><h3>'+head+'</h3>'+body.map(t=>'<p>'+t+'</p>').join('')+'</div>').join('')+'<small>筛选方法：婚育各取出生年后第 22 至 42 年间线索较集中的三年，参考年中大运、天干和地支本气、宫位六合与重叠。天干透出计 3，地支主气计 2，六合计 4，同支计 3，运干计 1，同分先列早年。属于民俗取象，没有统计概率。学历、家境与经历均待本人核对。</small><h3>五年吉凶 · 哪些事值得提前准备</h3><small>交运年下列主看新运，点年份可切换前后两段。流年按立春分界。</small>'+nearYears(b).map(r=>annualCard(r).replace('<h4>','<h4><button class="outline" data-focusyear="'+r[0].slice(0,4)+'" data-inluck="'+b.luck.filter(q=>q.begin<Date.UTC(+r[0].slice(0,4)+1,0,1)).at(-1).i+'">细看</button> ')).join('')+'</article>'
+}
+
 function origin(){
  let r=Story.portrait(chart);
- $('analysis').innerHTML=title('原局解读',comparison?basisLabel():small('以日主为参照，只读出生四柱'))+
+ $('analysis').innerHTML=title('原局解读',comparison?basisLabel():small('画像 · 婚育 · 五年吉凶'))+longread(chart)+
  `<article class="paper lead portrait">
  <div class="leadrow"><span class="medallion">${chart.dm}</span><div><h3>${r.summary}</h3><p>${r.picture}</p></div></div>
  <div class="reasons">${r.facts.map(([h,t])=>`<div><h4>${h}</h4><p>${t}</p></div>`).join('')}</div>
@@ -10392,7 +10483,7 @@ function luckPanel(){
  <div class="summarytext">${tag(dir+'排')} <span>出生后约 <b>${b.offset}</b> 起运</span><span>首次交运 <b>${fdate(b.start)}</b></span><button class="info" data-action="start" aria-label="查看起运算法">${icon('help')}</button></div>
  <div class="timelinegrid">${b.luck.slice(1).map((it,i)=>rowBtn('luck',it.i,l.i===it.i,b.turns[i]+'年',it.gz,ss(b.dm,it.gz[0]))).join('')}</div>
  <div class="detail"><div class="detailtitle"><h3>${v.title}</h3>${small(v.age+' · '+fdate(lo)+' 至 '+fdate(l.end))}</div>${compareLine(5)}
- <div class="takeaway"><h4>${v.headline}</h4><p>${v.story}</p></div>
+ ${annualCard(outlook(b,a.y,l))}<div class="takeaway"><h4>${v.headline}</h4><p>${v.story}</p></div>
  <div class="whyStory"><p>${v.why}</p>${v.touch?`<p>${v.touch}</p>`:''}</div>
  ${Deep.panel(Deep.read(b,l),"十年详读")}${guidance(v.items)}
  <div class="readingNote"><strong>${l.i?'到这步运结束，怎样算有收获？':'这一阶段值得关注什么？'}</strong><p>${v.goal}</p><p class="risk">${v.risk}</p></div>
@@ -10483,7 +10574,7 @@ function reportText(){
  '时鉴 · 八字排盘'+(sample?'（示例命盘）':''),
  (b.a.sex?'男':'女')+'　'+fine(b.clock)+' '+B.zone(b.a.tz)+(b.a.approx?'（按时辰估算）':'')+(b.city?'　'+b.city.name:''),
  '农历（东八区）'+b.lunar+'　'+C.name(b)+' '+fine(b.clockUsed)+'　'+(b.a.sect===1?'23:00':'00:00')+' 换日',
- ...b.errors,...comparisonText(),'','【四柱流盘】',...tabData().map((g,i)=>colNames[i]+'　'+(g?g+'　'+(i===2?'日主':ss(b.dm,g[0]))+'　藏 '+hide(g[1]).map(x=>x+ss(b.dm,x)).join('、')+'　'+U.NAYIN[g]+'　'+stage(b.dm,g[1]):'尚未起运')),
+ ...b.errors,...comparisonText(),'【命书 · 民俗推演，非事实预测】',...chapter(b).flat(),'【五年吉凶 · 交运年看新运】',...nearYears(b).flat(),'【所选流年】',...outlook(b,v.y,v.luck),'','【四柱流盘】',...tabData().map((g,i)=>colNames[i]+'　'+(g?g+'　'+(i===2?'日主':ss(b.dm,g[0]))+'　藏 '+hide(g[1]).map(x=>x+ss(b.dm,x)).join('、')+'　'+U.NAYIN[g]+'　'+stage(b.dm,g[1]):'尚未起运')),
  '五行（四干四支）　'+stats(b,false).map(v=>v.w+v.n).join('　'),'','【原局解读】',s.summary,s.picture,...s.facts.map(([h,t])=>h+'　'+t),s.judgment,s.base.lead,...Deep.read(b).flat(),
  ...s.panels.map(p=>['',p.name+' · '+p.heading,p.body,p.extra,p.tag+'　'+p.tip,p.source].join('\n')),'','【十年大运】',(b.forward?'顺排':'逆排')+'　约出生后 '+b.offset+' 起运　'+fdate(b.start),'',
  ...b.luck.slice(1).map(x=>fdate(x.begin)+'　'+x.gz+'　'+ss(b.dm,x.gz[0])),'',dy.title+'　'+dy.age,dy.headline,dy.story,dy.why,dy.touch,...Deep.read(b,v.luck).flat(),...Deep.years(b,v.luck).map(r=>r.join("　")),

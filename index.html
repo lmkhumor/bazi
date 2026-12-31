@@ -10483,7 +10483,7 @@ function luckPanel(){
  <div class="summarytext">${tag(dir+'排')} <span>出生后约 <b>${b.offset}</b> 起运</span><span>首次交运 <b>${fdate(b.start)}</b></span><button class="info" data-action="start" aria-label="查看起运算法">${icon('help')}</button></div>
  <div class="timelinegrid">${b.luck.slice(1).map((it,i)=>rowBtn('luck',it.i,l.i===it.i,b.turns[i]+'年',it.gz,ss(b.dm,it.gz[0]))).join('')}</div>
  <div class="detail"><div class="detailtitle"><h3>${v.title}</h3>${small(v.age+' · '+fdate(lo)+' 至 '+fdate(l.end))}</div>${compareLine(5)}
- ${annualCard(outlook(b,a.y,l))}<div class="takeaway"><h4>${v.headline}</h4><p>${v.story}</p></div>
+ <div class="takeaway"><h4>${v.headline}</h4><p>${v.story}</p></div>
  <div class="whyStory"><p>${v.why}</p>${v.touch?`<p>${v.touch}</p>`:''}</div>
  ${Deep.panel(Deep.read(b,l),"十年详读")}${guidance(v.items)}
  <div class="readingNote"><strong>${l.i?'到这步运结束，怎样算有收获？':'这一阶段值得关注什么？'}</strong><p>${v.goal}</p><p class="risk">${v.risk}</p></div>
@@ -10505,7 +10505,7 @@ function annualPanel(){
  ${turns}
  <div class="detail"><div class="detailtitle"><h3>${v.title}</h3>${tag(a.age+' 虚岁')}</div>
  <div class="meta daterange">${dateSpan(a.fullStart,a.fullEnd)}（立春，东八区）</div>
- ${compareLine(6)}
+ ${compareLine(6)}${annualCard(outlook(b,a.y,l))}
  <div class="takeaway"><h4>${v.headline}</h4><p>${v.story}</p></div>
  <div class="whyStory"><p>${v.why}</p></div>
  ${Deep.panel(Deep.read(b,l,a),"岁运合读")}${guidance(v.advise)}
